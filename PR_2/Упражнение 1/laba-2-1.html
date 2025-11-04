@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Лаба 2-1</title>
+    </head>
+    <body>
+        <img id="apple" src="apple.jpg" width="200" alt="яблоко">
+
+        <script>
+            var img = document.getElementById("apple");
+
+            var big = false;
+
+            img.onclick = function(){
+                if (big == false){
+                    img.width = img.width * 2;
+                    big = true;
+                } else {
+                    img.width = img.width / 2;
+                    big = false;
+                }
+            };
+        </script>
+
+    </body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Лаба 2-2</title>
+    </head>
+    <body>
+        <p id="change">Этот текст будет изменен</p>
+
+        <a href="#" onclick="ChangeStyle()">Изменить стиль</a>
+        <a href="#" onmouseover="ChangeStyle()">Наведи мышкой</a> <!--второй вариант-->
+
+        
+        <script>
+            function ChangeStyle(){
+                var text = document.getElementById("change");
+                text.style.color = "red";
+                text.style.fontSize = "24px";
+                text.style.textDecoration = "underline";
+                text.style.fontWeight = "bold";
+            }
+        </script>
+    </body>
+</html>

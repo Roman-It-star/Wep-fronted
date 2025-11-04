@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head charset="UTF-8">
+<title>Практика 4 - Классы и объекты</title>
+</head>
+<body>
+    <script>
+        class NewClass {
+            constructor(title, url){
+                this.title = title;
+                this.url = url; 
+            }
+
+        show(){
+            document.write("<p>Название: " + this.title + "</p>");
+            document.write("<p>Ссылка: " + this.url + "</p>");
+        }
+    }
+
+    var google = new NewClass ("Google", "https://www.google.com");
+    var yandex = new NewClass ("Yandex", "https://ya.ru");
+    var wikipedia = new NewClass ("Yandex", "https://www.wikipedia.org");
+
+    google.show();
+    yandex.show();
+    wikipedia.show();
+
+    </script>
+</body>
+</html>
