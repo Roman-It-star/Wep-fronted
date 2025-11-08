@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Подключение SVG: embed, object, svg</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        h2 { margin: 24px 0 8px; }
+        .block {
+        width: 200px;
+        height: 160px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 16px;
+        background: #fff;
+        }
+        .inline svg { width: 160px; height: 120px; }
+        .inline svg text { fill: #0066cc; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>SVG тремя способами</h1>
+
+    <h2>1) &lt;embed&gt; (внешний SVG)</h2>
+    <div class="block">
+        <embed src="logo.svg" type="image/svg+xml" width="160" height="120"/>
+    </div>
+
+    <h2>2) &lt;object&gt; (внешний SVG + запасной контент)</h2>
+    <div class="block">
+        <object data="logo.svg" type="image/svg+xml" width="160" height="120">
+            Ваш браузер не поддерживает SVG.
+            <img src="logo.svg" alt="SVG fallBack" width="160" height="120"/>
+        </object>
+    </div>
+
+    <h2>3) Встроенный (inline) &lt;svg&gt;</h2>
+    <div class="block inline">
+        <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inline SVG">
+            <defs>
+                <linearGradient id="g2" x1="0" y1="0" x2="2" y2="1">
+                <stop offset="0%" stop-color="#00c6ff"/>
+                <stop offset="100%" stop-color="#0072ff"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="160" height="120" rx="12" fill="#f6f6f6" stroke="#ddd"/>
+            <circle cx="60" cy="60" r="35" fill="url(#g2)"/>
+            <text x="100" y="66" font-size="18" font-family="Arial, sans-serif">SVG</text>
+        </svg>  
+    </div>
+    <script>
+    const circle = document.querySelector('.inline svg circle');
+    circle.addEventListener('mouseenter', () => circle.setAttribute('opacity', '0.3'));
+    circle.addEventListener('mouseleave', () => circle.setAttribute('opacity', '1'));
+  </script>
+
+</body>
+</html>

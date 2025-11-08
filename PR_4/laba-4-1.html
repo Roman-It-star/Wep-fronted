@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Градиент на холсте</title>
+        
+        <style>
+            body {
+                background-color: #f0f0f0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh; 
+            }
+            canvas {
+            border: 2px solid #000;
+            border-radius: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id="myCanvas" width="400" height="300"></canvas>
+        <script>
+            var canvas = document.getElementById("myCanvas");
+
+            var ctx = canvas.getContext("2d");
+
+            var gradient = ctx.createLinearGradient(0, 0, 400, 300);
+
+            gradient.addColorStop(0, "red");
+            gradient.addColorStop(0.5, "yellow");
+            gradient.addColorStop(1, "green");
+
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 400, 300);
+        </script>
+    </body>
+</html>
