@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Телефонная книжка (sessionStorage)</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .form-row {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: inline-block;
+      width: 70px;
+    }
+
+    input {
+      padding: 4px 6px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    table {
+      margin-top: 20px;
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+
+    .del-btn {
+      padding: 3px 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Телефонная книжка (sessionStorage)</h2>
+
+  <div class="form-row">
+    <label for="phone">Телефон:</label>
+    <input id="phone" type="text" placeholder="+79991234567">
+  </div>
+
+  <div class="form-row">
+    <label for="name">Имя:</label>
+    <input id="name" type="text" placeholder="Иван">
+  </div>
+
+  <button id="addBtn">Добавить</button>
+
+  <table id="bookTable">
+    <thead>
+      <tr>
+        <th>Телефон</th>
+        <th>Имя</th>
+        <th>Действие</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+
+  <script>
+
+    const STORAGE_KEY = 'phoneBookSession';
+
+    const phoneInput = document.getElementById('phone');
+    const nameInput  = document.getElementById('name');
+    const addBtn     = document.getElementById('addBtn');
+    const tableBody  = document.querySelector('#bookTable tbody');
+
+    let phoneBook = [];
+
+    function loadFromStorage() {
+      const data = sessionStorage.getItem(STORAGE_KEY);
+
+      if (data) {
+        phoneBook = JSON.parse(data);
+      } else {
+        phoneBook = [];
+      }
+    }
+
+    function saveToStorage() {
+      const json = JSON.stringify(phoneBook);
+      sessionStorage.setItem(STORAGE_KEY, json);
+    }
+
+    function renderTable() {
+      tableBody.innerHTML = '';
+
+      phoneBook.forEach((item, index) => {
+        const tr = document.createElement('tr');
+
+        const tdPhone = document.createElement('td');
+        tdPhone.textContent = item.phone;
+
+        const tdName = document.createElement('td');
+        tdName.textContent = item.name;
+
+        const tdAction = document.createElement('td');
+        const delButton = document.createElement('button');
+        delButton.textContent = 'Удалить';
+        delButton.className   = 'del-btn';
+
+        delButton.addEventListener('click', () => {
+          deleteRecord(index);
+        });
+
+        tdAction.appendChild(delButton);
+
+        tr.appendChild(tdPhone);
+        tr.appendChild(tdName);
+        tr.appendChild(tdAction);
+
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function addRecord() {
+      const phone = phoneInput.value.trim();
+      const name  = nameInput.value.trim();
+
+      if (phone === '' || name === '') {
+        alert('Пожалуйста, заполните и телефон, и имя.');
+        return;
+      }
+
+      const record = { phone: phone, name: name };
+
+      phoneBook.push(record);
+
+      saveToStorage();
+
+      renderTable();
+
+      phoneInput.value = '';
+      nameInput.value  = '';
+    }
+
+    function deleteRecord(index) {
+
+      phoneBook.splice(index, 1);
+
+      saveToStorage();
+
+      renderTable();
+    }
+
+    addBtn.addEventListener('click', addRecord);
+
+    nameInput.addEventListener('keyup', (event) => {
+      if (event.key === 'Enter') {
+        addRecord();
+      }
+    });
+
+    loadFromStorage();
+    renderTable(); 
+  </script>
+</body>
+</html>
